@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Undangan Pernikahan: Bintang & Dhelia</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;500&family=Great+Vibes&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" />
+    <style>
+        :root {
+            --dusty-rose: #C28E8E;
+            --dusty-rose-light: #E8D3D3;
+            --dusty-rose-dark: #8E5D5D;
+            --gold: #D4AF37;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #FAF7F7;
+            color: #4A4A4A;
+            overflow-x: hidden;
+        }
+
+        .font-serif { font-family: 'Playfair Display', serif; }
+        .font-cursive { font-family: 'Great Vibes', cursive; }
+
+        .bg-dusty-rose { background-color: var(--dusty-rose); }
+        .text-dusty-rose { color: var(--dusty-rose); }
+        .border-dusty-rose { border-color: var(--dusty-rose); }
+
+        .hero-gradient {
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .parallax {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+
+        .glass-morphism {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .audio-control {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .audio-control:hover { transform: scale(1.1); }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: var(--dusty-rose); border-radius: 10px; }
+
+        .floating-heart {
+            position: absolute;
+            color: var(--dusty-rose-light);
+            animation: float 10s infinite linear;
+            z-index: -1;
+            opacity: 0.5;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            50% { opacity: 0.5; }
+            100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+        }
+
+        .cover-overlay {
+            position: fixed;
+            inset: 0;
+            background-color: white;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.8s cubic-bezier(0.77, 0, 0.175, 1);
+        }
+
+        .cover-closed { transform: translateY(-100%); }
+    </style>
+</head>
+<body>
+
+    <!-- Audio Element -->
+    <audio id="bgMusic" loop>
+        <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Cover Page Overlay -->
+    <div id="coverOverlay" class="cover-overlay text-center px-4">
+        <h3 class="uppercase tracking-[0.3em] text-sm mb-6 text-gray-500">The Wedding of</h3>
+        <h1 class="font-serif text-5xl md:text-7xl text-dusty-rose mb-4">Bintang & Dhelia</h1>
+        <p class="text-gray-600 italic mb-10">Kepada Bapak/Ibu/Saudara/i</p>
+        <button onclick="openInvitation()" class="bg-dusty-rose text-white px-8 py-3 rounded-full hover:bg-opacity-90 transition shadow-lg flex items-center gap-2 mx-auto">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+            Buka Undangan
+        </button>
+    </div>
+
+    <!-- Music Toggle Button -->
+    <div id="musicControl" class="audio-control hidden bg-white p-3 rounded-full shadow-xl border border-dusty-rose-light">
+        <button onclick="toggleMusic()" id="musicBtn" class="text-dusty-rose">
+            <svg id="musicIcon" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
+            </svg>
+        </button>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="h-screen hero-gradient relative flex items-center justify-center text-center text-white overflow-hidden">
+        <div class="z-10 px-4" data-aos="fade-up">
+            <h3 class="uppercase tracking-[0.5em] text-sm mb-4">We Are Getting Married</h3>
+            <h1 class="font-serif text-6xl md:text-9xl mb-6">Bintang & Dhelia</h1>
+            <p class="text-xl md:text-2xl font-light tracking-widest italic">07 . 07 . 2027</p>
+        </div>
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7-7-7" />
+            </svg>
+        </div>
+    </section>
+
+    <!-- Couple Quote -->
+    <section class="py-24 bg-white text-center px-4 relative overflow-hidden">
+        <div id="heartContainer"></div>
+        <div class="max-w-2xl mx-auto" data-aos="fade-up">
+            <p class="font-serif italic text-2xl text-gray-600 mb-6 leading-relaxed">
+                "Cinta kita ta akan pudah gays"
+            </p>
+            <div class="w-24 h-px bg-dusty-rose mx-auto mb-6"></div>
+            <p class="text-gray-500 uppercase tracking-widest text-sm">Bintang & Dhelia</p>
+        </div>
+    </section>
+
+    <!-- Bride & Groom -->
+    <section class="py-24 bg-[#FDFBFB] px-4">
+        <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-16 items-center">
+            <!-- Groom -->
+            <div class="text-center" data-aos="fade-right">
+                <div class="mb-8 relative inline-block">
+                    <img src="https://images.unsplash.com/photo-1537367663815-620bb2883502?q=80&w=2070&auto=format&fit=crop" alt="Groom" class="w-64 h-84 object-cover rounded-t-full border-8 border-white shadow-2xl mx-auto">
+                    <div class="absolute -bottom-4 left-1/2 -translate-x-1/2 bg-dusty-rose text-white px-6 py-1 rounded-full text-sm">Mempelai Pria</div>
+                </div>
+                <h2 class="font-serif text-4xl text-dusty-rose mb-2">Bintang Sayudi, S.Pd.</h2>
+                <p class="text-gray-600 mb-4 italic">Putra dari Bapak Fulan & Ibu Fulanah</p>
+            </div>
+
+            <!-- Bride -->
+            <div class="text-center" data-aos="fade-left">
+                <div class="mb-8 relative inline-block">
+                    <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=1976&auto=format&fit=crop" alt="Bride" class="w-64 h-84 object-cover rounded-t-full border-8 border-white shadow-2xl mx-auto">
+                    <div class="absolute -bottom-4 left-1/2 -translate-x-1/2 bg-dusty-rose text-white px-6 py-1 rounded-full text-sm">Mempelai Wanita</div>
+                </div>
+                <h2 class="font-serif text-4xl text-dusty-rose mb-2">Dhelia Oktaviani, S.T.</h2>
+                <p class="text-gray-600 mb-4 italic">Putri dari Bapak Fulan & Ibu Fulanah</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Countdown Section -->
+    <section class="py-20 parallax text-white text-center" style="background-image: linear-gradient(rgba(142, 93, 93, 0.8), rgba(142, 93, 93, 0.8)), url('https://images.unsplash.com/photo-1511285560929-80b456fea0bc?q=80&w=2069&auto=format&fit=crop');">
+        <div class="max-w-4xl mx-auto px-4">
+            <h2 class="font-serif text-4xl mb-12" data-aos="fade-up">Menuju Hari Bahagia</h2>
+            <div id="countdown" class="grid grid-cols-4 gap-4 md:gap-8">
+                <div class="glass-morphism p-4 rounded-xl" data-aos="zoom-in" data-aos-delay="100">
+                    <span id="days" class="block text-3xl md:text-5xl font-bold mb-1">00</span>
+                    <span class="text-xs md:text-sm uppercase tracking-widest">Hari</span>
+                </div>
+                <div class="glass-morphism p-4 rounded-xl" data-aos="zoom-in" data-aos-delay="200">
+                    <span id="hours" class="block text-3xl md:text-5xl font-bold mb-1">00</span>
+                    <span class="text-xs md:text-sm uppercase tracking-widest">Jam</span>
+                </div>
+                <div class="glass-morphism p-4 rounded-xl" data-aos="zoom-in" data-aos-delay="300">
+                    <span id="minutes" class="block text-3xl md:text-5xl font-bold mb-1">00</span>
+                    <span class="text-xs md:text-sm uppercase tracking-widest">Menit</span>
+                </div>
+                <div class="glass-morphism p-4 rounded-xl" data-aos="zoom-in" data-aos-delay="400">
+                    <span id="seconds" class="block text-3xl md:text-5xl font-bold mb-1">00</span>
+                    <span class="text-xs md:text-sm uppercase tracking-widest">Detik</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Event Details -->
+    <section class="py-24 bg-white px-4">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="font-serif text-5xl text-dusty-rose mb-4">Informasi Acara</h2>
+                <div class="w-24 h-px bg-dusty-rose mx-auto"></div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12">
+                <!-- Upacara -->
+                <div class="bg-[#FAF7F7] p-10 rounded-3xl border border-dusty-rose-light text-center" data-aos="fade-up">
+                    <div class="text-dusty-rose mb-6 flex justify-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                        </svg>
+                    </div>
+                    <h3 class="font-serif text-3xl mb-4">Akad Nikah</h3>
+                    <div class="text-gray-600 space-y-2 mb-8">
+                        <p class="font-bold">Rabu, 07 Juli 2027</p>
+                        <p>Pukul 20:05 WIB</p>
+                        <p class="mt-4 italic">Gedung rumah makan sunda enin</p>
+                    </div>
+                    <a href="https://www.google.com/maps/search/Gedung+rumah+makan+sunda+enin" target="_blank" class="inline-block border border-dusty-rose text-dusty-rose px-6 py-2 rounded-full hover:bg-dusty-rose hover:text-white transition">Lihat Lokasi</a>
+                </div>
+
+                <!-- Resepsi -->
+                <div class="bg-[#FAF7F7] p-10 rounded-3xl border border-dusty-rose-light text-center" data-aos="fade-up" data-aos-delay="200">
+                    <div class="text-dusty-rose mb-6 flex justify-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7" />
+                        </svg>
+                    </div>
+                    <h3 class="font-serif text-3xl mb-4">Resepsi</h3>
+                    <div class="text-gray-600 space-y-2 mb-8">
+                        <p class="font-bold">Rabu, 07 Juli 2027</p>
+                        <p>Pukul 12:00 - 17:00 WIB</p>
+                        <p class="mt-4 italic">Depan sr ajh lah</p>
+                    </div>
+                    <a href="https://www.google.com/maps" target="_blank" class="inline-block border border-dusty-rose text-dusty-rose px-6 py-2 rounded-full hover:bg-dusty-rose hover:text-white transition">Lihat Lokasi</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Grid 6 Columns -->
+    <section class="py-24 bg-[#FDFBFB] px-4">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="font-serif text-5xl text-dusty-rose mb-4">Momen Indah</h2>
+                <div class="w-24 h-px bg-dusty-rose mx-auto"></div>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-2" data-aos="zoom-in">
+                <!-- Gallery Item 1 -->
+                <div class="aspect-square overflow-hidden group cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&q=80" alt="Gallery" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                </div>
+                <!-- Gallery Item 2 -->
+                <div class="aspect-square overflow-hidden group cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&q=80" alt="Gallery" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                </div>
+                <!-- Gallery Item 3 -->
+                <div class="aspect-square overflow-hidden group cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?auto=format&fit=crop&q=80" alt="Gallery" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                </div>
+                <!-- Gallery Item 4 -->
+                <div class="aspect-square overflow-hidden group cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1532712938310-34cb3982ef74?auto=format&fit=crop&q=80" alt="Gallery" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                </div>
+                <!-- Gallery Item 5 -->
+                <div class="aspect-square overflow-hidden group cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1465495910483-0d750b15d96a?auto=format&fit=crop&q=80" alt="Gallery" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                </div>
+                <!-- Gallery Item 6 -->
+                <div class="aspect-square overflow-hidden group cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1510076857177-7470076d4098?auto=format&fit=crop&q=80" alt="Gallery" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                </div>
+            </div>
+            <p class="text-center mt-6 text-gray-400 text-sm italic">Klik gambar untuk memperbesar (Simulasi)</p>
+        </div>
+    </section>
+
+    <!-- Wedding Gift -->
+    <section class="py-24 bg-white px-4 text-center">
+        <div class="max-w-2xl mx-auto p-10 rounded-3xl border-2 border-dashed border-dusty-rose-light bg-[#FDFBFB]" data-aos="flip-up">
+            <h2 class="font-serif text-4xl text-dusty-rose mb-6">Wedding Gift</h2>
+            <p class="text-gray-600 mb-10 leading-relaxed">Doa restu Anda merupakan kado terindah bagi kami. Namun bagi Anda yang ingin memberikan tanda kasih, dapat melalui:</p>
+            
+            <div class="p-6 bg-white rounded-2xl shadow-sm mb-6 flex flex-col items-center">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Bank_Central_Asia.svg/1280px-Bank_Central_Asia.svg.png" alt="BCA" class="h-8 mb-4 grayscale hover:grayscale-0 transition">
+                <p class="text-lg font-bold tracking-widest text-gray-700 mb-1" id="accNumber">83388338</p>
+                <p class="text-gray-500 text-sm">A.N BINTANG SAYUDI</p>
+                <button onclick="copyToClipboard('83388338')" class="mt-4 text-xs uppercase tracking-widest text-dusty-rose font-bold hover:underline">Salin Nomor Rekening</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- RSVP & Guestbook -->
+    <section class="py-24 bg-[#FAF7F7] px-4">
+        <div class="max-w-4xl mx-auto">
+            <div class="grid md:grid-cols-2 gap-16">
+                <!-- RSVP Form -->
+                <div data-aos="fade-up">
+                    <h2 class="font-serif text-4xl text-dusty-rose mb-8">Konfirmasi Kehadiran</h2>
+                    <form id="rsvpForm" class="space-y-4">
+                        <div>
+                            <input type="text" placeholder="Nama Lengkap" class="w-full px-5 py-3 rounded-lg border border-gray-200 focus:border-dusty-rose focus:ring-1 focus:ring-dusty-rose outline-none bg-white">
+                        </div>
+                        <div>
+                            <select class="w-full px-5 py-3 rounded-lg border border-gray-200 focus:border-dusty-rose focus:ring-1 focus:ring-dusty-rose outline-none bg-white">
+                                <option value="" disabled selected>Jumlah Kehadiran</option>
+                                <option>1 Orang</option>
+                                <option>2 Orang</option>
+                                <option>Lebih dari 2</option>
+                            </select>
+                        </div>
+                        <div>
+                            <select class="w-full px-5 py-3 rounded-lg border border-gray-200 focus:border-dusty-rose focus:ring-1 focus:ring-dusty-rose outline-none bg-white">
+                                <option value="" disabled selected>Konfirmasi</option>
+                                <option>Hadir</option>
+                                <option>Ragu-ragu</option>
+                                <option>Tidak Hadir</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="w-full bg-dusty-rose text-white py-3 rounded-lg font-bold hover:bg-opacity-90 transition">Kirim Konfirmasi</button>
+                    </form>
+                </div>
+
+                <!-- Guestbook Message -->
+                <div data-aos="fade-up" data-aos-delay="200">
+                    <h2 class="font-serif text-4xl text-dusty-rose mb-8">Ucapan & Doa</h2>
+                    <div id="guestbook" class="bg-white p-6 rounded-2xl h-64 overflow-y-auto mb-4 border border-gray-100 shadow-inner">
+                        <div class="mb-4 border-b border-gray-50 pb-2">
+                            <p class="font-bold text-sm text-dusty-rose-dark">Sobat Ambyar</p>
+                            <p class="text-sm text-gray-600 italic">Selamat ya Bintang & Dhelia! Semoga langgeng terus sampai maut memisahkan.</p>
+                        </div>
+                        <div class="mb-4 border-b border-gray-50 pb-2">
+                            <p class="font-bold text-sm text-dusty-rose-dark">Keluarga SR</p>
+                            <p class="text-sm text-gray-600 italic">Happy wedding! Maaf gabisa dateng tapi doa terbaik buat kalian berdua.</p>
+                        </div>
+                    </div>
+                    <textarea placeholder="Tulis ucapan anda..." class="w-full px-5 py-3 rounded-lg border border-gray-200 focus:border-dusty-rose focus:ring-1 focus:ring-dusty-rose outline-none bg-white h-24 mb-2"></textarea>
+                    <button class="w-full border border-dusty-rose text-dusty-rose py-2 rounded-lg font-bold hover:bg-dusty-rose hover:text-white transition">Kirim Ucapan</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 bg-white text-center border-t border-gray-100">
+        <h2 class="font-cursive text-4xl text-dusty-rose mb-4">Bintang & Dhelia</h2>
+        <p class="text-gray-400 text-xs tracking-[0.3em] uppercase mb-8">07 . 07 . 2027</p>
+        <div class="flex justify-center gap-6 mb-8">
+            <div class="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center text-gray-400 hover:text-dusty-rose cursor-pointer">FB</div>
+            <div class="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center text-gray-400 hover:text-dusty-rose cursor-pointer">IG</div>
+            <div class="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center text-gray-400 hover:text-dusty-rose cursor-pointer">YT</div>
+        </div>
+        <p class="text-[10px] text-gray-300 uppercase tracking-widest">Digital Invitation by Professional Developer</p>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 1000,
+            once: true
+        });
+
+        // Cover Page Logic
+        function openInvitation() {
+            const cover = document.getElementById('coverOverlay');
+            cover.classList.add('cover-closed');
+            
+            const musicControl = document.getElementById('musicControl');
+            musicControl.classList.remove('hidden');
+            
+            const audio = document.getElementById('bgMusic');
+            audio.play().catch(e => console.log("Autoplay blocked by browser policy"));
+        }
+
+        // Music Control
+        let isPlaying = false;
+        function toggleMusic() {
+            const audio = document.getElementById('bgMusic');
+            const icon = document.getElementById('musicIcon');
+            
+            if (audio.paused) {
+                audio.play();
+                icon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />';
+            } else {
+                audio.pause();
+                icon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />';
+            }
+        }
+
+        // Countdown Timer
+        const targetDate = new Date("July 7, 2027 20:05:00").getTime();
+
+        const updateCountdown = setInterval(() => {
+            const now = new Date().getTime();
+            const distance = targetDate - now;
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById("days").innerText = days.toString().padStart(2, '0');
+            document.getElementById("hours").innerText = hours.toString().padStart(2, '0');
+            document.getElementById("minutes").innerText = minutes.toString().padStart(2, '0');
+            document.getElementById("seconds").innerText = seconds.toString().padStart(2, '0');
+
+            if (distance < 0) {
+                clearInterval(updateCountdown);
+                document.getElementById("countdown").innerHTML = "<p class='text-2xl col-span-4'>Hari Ini Adalah Hari Bahagia!</p>";
+            }
+        }, 1000);
+
+        // Copy Clipboard
+        function copyToClipboard(text) {
+            const tempInput = document.createElement("input");
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand("copy");
+            document.body.removeChild(tempInput);
+            
+            const btn = event.target;
+            const originalText = btn.innerText;
+            btn.innerText = "BERHASIL DISALIN!";
+            setTimeout(() => btn.innerText = originalText, 2000);
+        }
+
+        // Floating Hearts Animation Background
+        const heartContainer = document.getElementById('heartContainer');
+        const heartCount = 15;
+
+        for(let i=0; i<heartCount; i++) {
+            const heart = document.createElement('div');
+            heart.className = 'floating-heart';
+            heart.innerHTML = '❤';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = Math.random() * 20 + 10 + 'px';
+            heart.style.animationDuration = Math.random() * 5 + 10 + 's';
+            heart.style.animationDelay = Math.random() * 10 + 's';
+            heartContainer.appendChild(heart);
+        }
+
+        // Form Submit Handler (Simulasi)
+        document.getElementById('rsvpForm').onsubmit = (e) => {
+            e.preventDefault();
+            const btn = e.target.querySelector('button');
+            btn.innerHTML = 'Mengirim...';
+            setTimeout(() => {
+                btn.innerHTML = 'Terima Kasih!';
+                btn.style.backgroundColor = '#4CAF50';
+                e.target.reset();
+            }, 1500);
+        };
+    </script>
+</body>
+</html>
